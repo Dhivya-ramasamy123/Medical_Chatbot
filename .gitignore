@@ -1,0 +1,4 @@
+.env
+env1/
+Medical_Chatbot.egg-info/
+logs/

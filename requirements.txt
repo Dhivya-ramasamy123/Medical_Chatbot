@@ -1,0 +1,11 @@
+langchain
+langchain-core
+langchain_community
+langchain_huggingface
+faiss-cpu
+langchain_groq
+pypdf
+huggingface_hub
+flask
+python-dotenv
+sentence-transformers
