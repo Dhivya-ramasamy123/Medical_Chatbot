@@ -10,7 +10,7 @@ app=Flask(__name__)
 app.secret_key=os.urandom(24)
 
 def nl2br(value):
-    return Markup(value.replace("\n","<br>"))
+    return Markup(value.replace("\n"," "))
 app.jinja_env.filters['nl2br']=nl2br
 
 @app.route("/",methods=["POST","GET"])
@@ -44,7 +44,18 @@ def clear():
     return redirect(url_for("index"))
 
 if __name__=="__main__":
-    app.run(debug=True , use_reloader = False)
+    # app.run(debug=True , use_reloader = False,port=5000)
+    PORT = 5000
+
+     
+
+    print(f"Server starting on http://127.0.0.1:{PORT}")
+    app.run(
+        debug=True,
+        use_reloader=False,
+        host="127.0.0.1",
+        port=PORT
+    )
         
 
 

@@ -8,15 +8,13 @@ from app.Config.config import HF_TOKEN,HUGGINGFACE_REPO_ID
 
 logger=get_logger(__name__)
 
-CUSTOM_PROMPT_TEMPLATE = """ Answer the following medical question in 2-3 lines maximum using only the information provided in the context.
-
-Context:
-{context}
-
-Question:
-{question}
-
-Answer:
+CUSTOM_PROMPT_TEMPLATE = """ "You are an Medical assistant for question-answering tasks. "
+    "Use the following pieces of retrieved context to answer "
+    "the question. If you don't know the answer, say that you "
+    "don't know. Use three sentences maximum and keep the "
+    "answer concise."
+    "\n\n"
+    "{context}" in the context.
 """
 def set_custom_prompt():
     return PromptTemplate(
