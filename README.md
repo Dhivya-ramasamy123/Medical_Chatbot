@@ -183,6 +183,3 @@ All messages (user + assistant) are stored in Flask's server-side session for th
 
 ---
 
-
-> Always consult a qualified healthcare professional for medical concerns.  
-> Never disregard professional medical advice or delay seeking it because of something this chatbot has said.
