@@ -174,12 +174,5 @@ All messages (user + assistant) are stored in Flask's server-side session for th
 
 ---
 
-## Known Limitations
 
-- **Single chunk retrieval (k=1):** Only the top-1 most similar chunk is retrieved. This may miss complementary context. Increasing `k` in `retriever.py` would improve answer depth.
-- **No conversational memory passed to LLM:** While the UI displays history, the LLM only sees the current question + one retrieved chunk — not previous turns.
-- **Unpinned dependencies:** `requirements.txt` does not specify version numbers. If you encounter errors, pin versions explicitly.
-- **Single knowledge source:** Only the Gale Encyclopedia is indexed. The system has no awareness of other medical guidelines or recent research.
-
----
 
