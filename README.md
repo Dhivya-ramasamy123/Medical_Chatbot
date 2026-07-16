@@ -9,58 +9,12 @@ The **AI-Powered Medical Chatbot** is a domain-specific question-answering syste
 Unlike general-purpose LLMs that may hallucinate medical information, this system uses the **RAG (Retrieval-Augmented Generation)** paradigm — it first retrieves the most relevant passage from a trusted medical knowledge base, then passes it as grounding context to the LLM before generating a response. This significantly reduces hallucination and improves factual accuracy.
 
 **Key Highlights:**
-- 🔍 Semantic retrieval from a peer-reviewed medical encyclopaedia
-- 🤖 LLaMA 3.1 8B Instant via Groq's ultra-low-latency LPU
-- 💬 Session-based multi-turn conversation history
-- 🎨 Modern glassmorphism web UI built with Flask + Jinja2
-- 🔒 Secure API key management via environment variables
-- 📋 Structured logging and rich exception tracing
-
----
-
-## Architecture
-
-```
-┌─────────────────────────────────────────────────────────────┐
-│                    OFFLINE INGESTION PIPELINE               │
-│                                                             │
-│  PDF (Gale Encyclopedia)                                    │
-│       │                                                     │
-│       ▼                                                     │
-│  PyPDFLoader ──► RecursiveCharacterTextSplitter             │
-│  (LangChain)      chunk_size=500, chunk_overlap=50          │
-│       │                                                     │
-│       ▼                                                     │
-│  HuggingFace Embeddings                                     │
-│  (all-MiniLM-L6-v2 → 384-dim vectors)                      │
-│       │                                                     │
-│       ▼                                                     │
-│  FAISS Index ──► vectorstores/db_faiss/                     │
-└─────────────────────────────────────────────────────────────┘
-
-┌─────────────────────────────────────────────────────────────┐
-│                    ONLINE INFERENCE PIPELINE                │
-│                                                             │
-│  User Query (Flask POST)                                    │
-│       │                                                     │
-│       ▼                                                     │
-│  HuggingFace Embeddings (same model)                        │
-│       │                                                     │
-│       ▼                                                     │
-│  FAISS Retriever (k=1 nearest chunk)                        │
-│       │                                                     │
-│       ▼                                                     │
-│  Custom PromptTemplate                                      │
-│  (system role + retrieved context + user question)          │
-│       │                                                     │
-│       ▼                                                     │
-│  ChatGroq — LLaMA 3.1 8B Instant                           │
-│  (temperature=0.3, max_tokens=256)                          │
-│       │                                                     │
-│       ▼                                                     │
-│  Flask Response → Jinja2 Template → Chat UI                 │
-└─────────────────────────────────────────────────────────────┘
-```
+- Semantic retrieval from a peer-reviewed medical encyclopaedia
+- LLaMA 3.1 8B Instant via Groq's ultra-low-latency LPU
+- Session-based multi-turn conversation history
+- Modern glassmorphism web UI built with Flask + Jinja2
+- Secure API key management via environment variables
+- Structured logging and rich exception tracing
 
 ---
 
@@ -123,18 +77,6 @@ Medical_Chatbot/
 | Packaging | setuptools | latest |
 | Runtime | Python | 3.12+ |
 | Frontend | HTML5, CSS3, Jinja2 | — |
-
----
-
-## Prerequisites
-
-Before setting up the project, ensure you have the following:
-
-- **Python 3.10 or higher** installed
-- **pip** package manager
-- A **HuggingFace account** with an API token → [Get one here](https://huggingface.co/settings/tokens)
-- A **Groq API key** (free tier available) → [Get one here](https://console.groq.com/keys)
-- **Git** for cloning the repository
 
 ---
 
@@ -206,8 +148,6 @@ This will:
 3. Generate embeddings using `all-MiniLM-L6-v2`
 4. Build and save a new FAISS index to `vectorstores/db_faiss/`
 
-> ⚠️ This process may take several minutes depending on the size of your PDF files and your hardware.
-
 ---
 
 ## How It Works
@@ -243,21 +183,6 @@ All messages (user + assistant) are stored in Flask's server-side session for th
 
 ---
 
-## Future Improvements
 
-- [ ] Increase retrieval to `k=3–5` with a cross-encoder re-ranker
-- [ ] Add LangChain `ConversationBufferMemory` for true multi-turn reasoning
-- [ ] Expand knowledge base with WHO/CDC guidelines and drug databases
-- [ ] Add unit and integration tests with `pytest`
-- [ ] Containerise with Docker for one-command deployment
-- [ ] Implement RAGAS evaluation metrics (faithfulness, relevancy, precision)
-- [ ] Add a medical disclaimer modal on first load
-- [ ] Pin all dependency versions in `requirements.txt`
-
----
-
-
-
-> It does not provide professional medical advice, diagnosis, or treatment.  
 > Always consult a qualified healthcare professional for medical concerns.  
 > Never disregard professional medical advice or delay seeking it because of something this chatbot has said.
